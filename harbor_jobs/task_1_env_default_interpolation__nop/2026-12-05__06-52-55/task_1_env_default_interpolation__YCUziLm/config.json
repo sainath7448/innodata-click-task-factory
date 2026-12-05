@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/workspace/innodata-click-factory/tasks/task_1_env_default_interpolation"
+    },
+    "trial_name": "task_1_env_default_interpolation__YCUziLm",
+    "trials_dir": "/workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__nop/2026-12-05__06-52-55",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4098ce41-8ef9-41ad-92a5-b7cc1f2debca"
+}

@@ -1,0 +1,29 @@
+$ .venv-harbor/bin/harbor run -p /workspace/innodata-click-factory/tasks/task_1_env_default_interpolation -a nop -k 1 -o /workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__nop --no-delete -y
+
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:33 0:00:00
+
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 33s
+Results written to 
+/workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__
+nop/2026-12-05__06-52-55/result.json
+Inspect results by running `harbor view 
+/workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__
+nop`
+Share results by running `harbor upload 
+/workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__
+nop/2026-12-05__06-52-55`
+

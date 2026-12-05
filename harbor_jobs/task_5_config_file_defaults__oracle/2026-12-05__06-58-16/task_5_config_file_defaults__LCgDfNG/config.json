@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/workspace/innodata-click-factory/tasks/task_5_config_file_defaults"
+    },
+    "trial_name": "task_5_config_file_defaults__LCgDfNG",
+    "trials_dir": "/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__oracle/2026-12-05__06-58-16",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5e5dcd9a-ca03-4a82-ae36-eb0d5460bc59"
+}

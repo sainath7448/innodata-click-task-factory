@@ -1,0 +1,294 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0e29bce 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -51,6 +51,8 @@ from .termui import pause as pause
+ from .termui import progressbar as progressbar
+ from .termui import prompt as prompt
+ from .termui import secho as secho
++from .termui import spinner as spinner
++from .termui import Spinner as Spinner
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..15a8126 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -9,6 +9,7 @@ import re
+ import sys
+ import typing as t
+ from contextlib import AbstractContextManager
++from contextlib import contextmanager
+ from contextlib import redirect_stdout
+ from gettext import gettext as _
+ 
+@@ -399,6 +400,214 @@ def echo_via_pager(
+             pager.flush()
+ 
+ 
++class Spinner:
++    """A terminal spinner that cooperates with :func:`click.echo`.
++
++    Use :func:`spinner` to create one. While it is active, every
++    :func:`click.echo` call that targets the spinner's stream first clears the
++    spinner line, writes the message, then draws the spinner again, so output
++    never gets interleaved with the animation.
++
++    .. versionadded:: 8.6
++    """
++
++    CLEAR_LINE = "\r\033[K"
++
++    def __init__(
++        self,
++        label: str | None = None,
++        *,
++        frames: str | cabc.Sequence[str] = "|/-\\",
++        interval: float | None = 0.1,
++        file: t.TextIO | None = None,
++        done_message: str | None = None,
++        fail_message: str | None = None,
++    ) -> None:
++        import threading
++
++        frames = list(frames)
++
++        if not frames:
++            raise ValueError("'frames' must contain at least one frame.")
++
++        if interval is not None and interval <= 0:
++            raise ValueError("'interval' must be a positive number or None.")
++
++        self._default_stdout = file is None
++
++        if file is None:
++            file = _compat._default_text_stdout()
++
++        self.label = label
++        self.frames = frames
++        self.interval = interval
++        self.file: t.TextIO = file  # type: ignore[assignment]
++        self.done_message = done_message
++        self.fail_message = fail_message
++        #: Whether the spinner animates (the stream is an interactive terminal).
++        self.is_animated = isatty(self.file)
++        #: Index of the frame that is currently displayed.
++        self.frame_index = 0
++        self._entered = False
++        self._active = False
++        self._thread: t.Any = None
++        self._stop_event: t.Any = None
++        self._lock = threading.RLock()
++
++    def __enter__(self) -> Spinner:
++        from .utils import _line_owners
++
++        if self._entered:
++            raise RuntimeError("A spinner can only be used once.")
++
++        if _line_owners:
++            raise RuntimeError("Another spinner is already active.")
++
++        self._entered = True
++        self._active = True
++        _line_owners.append(self)
++
++        if self.is_animated:
++            self._render()
++
++            if self.interval is not None:
++                import threading
++
++                self._stop_event = threading.Event()
++                self._thread = threading.Thread(target=self._animate, daemon=True)
++                self._thread.start()
++        elif self.label:
++            self._write(f"{self.label}\n")
++
++        return self
++
++    def __exit__(
++        self,
++        exc_type: type[BaseException] | None,
++        exc_value: BaseException | None,
++        tb: t.Any,
++    ) -> None:
++        from .utils import _line_owners
++
++        if self._thread is not None:
++            self._stop_event.set()
++            self._thread.join()
++            self._thread = None
++
++        with self._lock:
++            self._active = False
++
++            if self in _line_owners:
++                _line_owners.remove(self)
++
++            if self.is_animated:
++                self._write(self.CLEAR_LINE)
++
++            message = self.done_message if exc_type is None else self.fail_message
++
++            if message is not None:
++                self._write(f"{message}\n")
++
++    def step(self) -> None:
++        """Advance the animation by one frame and redraw it. Only the frame
++        index changes when the spinner is not animated; nothing happens when
++        the spinner is not active.
++        """
++        with self._lock:
++            if not self._active:
++                return
++
++            self.frame_index = (self.frame_index + 1) % len(self.frames)
++
++            if self.is_animated:
++                self._render()
++
++    def update(self, label: str | None) -> None:
++        """Replace the label shown next to the spinner."""
++        with self._lock:
++            self.label = label
++
++            if self._active and self.is_animated:
++                self._render()
++
++    def echo(self, message: t.Any | None = None, nl: bool = True) -> None:
++        """Shortcut for :func:`click.echo` to the spinner's stream."""
++        echo(message, file=self.file, nl=nl)
++
++    def _line(self) -> str:
++        frame = self.frames[self.frame_index]
++        return f"{frame} {self.label}" if self.label else frame
++
++    def _render(self) -> None:
++        self._write(f"\r{self._line()}")
++
++    def _write(self, text: str) -> None:
++        self.file.write(text)
++        self.file.flush()
++
++    def _animate(self) -> None:
++        while not self._stop_event.wait(self.interval):
++            self.step()
++
++    def _owns_stream(self, file: t.IO[t.Any], default_stdout: bool) -> bool:
++        return self._active and (
++            file is self.file or (default_stdout and self._default_stdout)
++        )
++
++    @contextmanager
++    def _suspended(self) -> cabc.Iterator[None]:
++        with self._lock:
++            if self.is_animated:
++                self._write(self.CLEAR_LINE)
++
++            try:
++                yield
++            finally:
++                if self._active and self.is_animated:
++                    self._render()
++
++
++def spinner(
++    label: str | None = None,
++    *,
++    frames: str | cabc.Sequence[str] = "|/-\\",
++    interval: float | None = 0.1,
++    file: t.TextIO | None = None,
++    done_message: str | None = None,
++    fail_message: str | None = None,
++) -> Spinner:
++    """Create a :class:`Spinner` that shows activity during a long-running
++    operation. Use it as a context manager::
++
++        with click.spinner("Fetching data", done_message="Done.") as sp:
++            for item in fetch():
++                click.echo(f"got {item}")  # never garbles the spinner line
++
++    On an interactive terminal the spinner line is drawn as ``"\\r<frame>
++    <label>"`` and animated from a background thread every ``interval``
++    seconds (``interval=None`` disables the thread; call :meth:`Spinner.step`
++    to advance manually). When the stream is not a terminal nothing is
++    animated and the label is written once on its own line.
++
++    :param label: Text shown next to the spinner.
++    :param frames: The animation frames, a string or a sequence of strings.
++    :param interval: Seconds between frames, or ``None`` for manual stepping.
++    :param file: The text stream to draw on. Defaults to ``stdout``.
++    :param done_message: Line written when the block finishes without error.
++    :param fail_message: Line written when the block raises an exception.
++
++    .. versionadded:: 8.6
++    """
++    return Spinner(
++        label,
++        frames=frames,
++        interval=interval,
++        file=file,
++        done_message=done_message,
++        fail_message=fail_message,
++    )
++
++
+ @t.overload
+ def progressbar(
+     *,
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..191796c 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -284,17 +284,49 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    default_stdout = False
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+         else:
+             file = _default_text_stdout()
++            default_stdout = True
+ 
+         # There are no standard streams attached to write to. For example,
+         # pythonw on Windows.
+         if file is None:
+             return
+ 
++    owner = _line_owner_for(file, default_stdout)
++
++    if owner is not None:
++        # A live status line (such as a spinner) is drawn on this stream.
++        # Clear it, write the message, then draw it again below the message.
++        with owner._suspended():
++            _echo_write(message, file, nl, color)
++        return
++
++    _echo_write(message, file, nl, color)
++
++
++#: Objects currently drawing a live status line (for example
++#: :class:`click.termui.Spinner`). :func:`echo` asks them to get out of the
++#: way before writing to the same stream.
++_line_owners: list[t.Any] = []
++
++
++def _line_owner_for(file: t.IO[t.Any], default_stdout: bool) -> t.Any | None:
++    for owner in reversed(_line_owners):
++        if owner._owns_stream(file, default_stdout):
++            return owner
++
++    return None
++
++
++def _echo_write(
++    message: t.Any | None, file: t.IO[t.Any], nl: bool, color: bool | None
++) -> None:
+     match message:
+         case str() | bytes() | bytearray():
+             out = message

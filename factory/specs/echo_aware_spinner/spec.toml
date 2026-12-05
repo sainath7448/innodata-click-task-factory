@@ -1,0 +1,12 @@
+id = "echo_aware_spinner"
+order = 4
+title = "click.spinner that cooperates with click.echo"
+category = "terminal-ui-output"
+difficulty = "hard"
+summary = "Pure-stdlib spinner context manager with exact TTY / non-TTY output protocol, background animation thread, and click.echo integration that clears/redraws the spinner line."
+touched_modules = ["click/termui.py", "click/utils.py", "click/__init__.py"]
+primary_symbol = "echo"
+anchors = ["echo", "progressbar", "secho"]
+novelty_probes = ["spinner", "Spinner"]
+tags = ["click", "termui", "spinner", "echo", "threading"]
+user_brief = "Add progress-bar or spinner support that integrates with Click's echo for long-running commands (pure click)."

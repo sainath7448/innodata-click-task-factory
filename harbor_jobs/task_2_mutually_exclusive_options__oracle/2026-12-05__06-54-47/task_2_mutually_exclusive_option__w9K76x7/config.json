@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/workspace/innodata-click-factory/tasks/task_2_mutually_exclusive_options"
+    },
+    "trial_name": "task_2_mutually_exclusive_option__w9K76x7",
+    "trials_dir": "/workspace/innodata-click-factory/harbor_jobs/task_2_mutually_exclusive_options__oracle/2026-12-05__06-54-47",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5f0cd5cd-3ec3-41b0-bf17-1b79fe23dbc8"
+}

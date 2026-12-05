@@ -1,0 +1,41 @@
+{
+  "fail_to_pass": {
+    "total": 27,
+    "passed": 0,
+    "not_passed": {
+      "tests/test_feature_env_default_interpolation.py::test_argument_default_is_interpolated": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_callable_default_result_is_interpolated": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_command_line_value_not_interpolated": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_default_map_value_is_not_interpolated": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_environment_read_at_invocation_time": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_envvar_value_not_interpolated": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[$$${CF_HOME}-$/home/dino]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[$$-$]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[$CF_HOME-$CF_HOME]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[${-${]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[${1BAD}-${1BAD}]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[100$-100$]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_escape_and_unrecognized_patterns[cost: $$5-cost: $5]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_fallback_syntax[${CF_EMPTY:-fallback}-fallback]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_fallback_syntax[${CF_HOME:-fallback}-/home/dino]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_fallback_syntax[${CF_UNSET:-/var/lib/app}-/var/lib/app]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_fallback_syntax[${CF_UNSET:-fallback}-fallback]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_fallback_syntax[${CF_UNSET:-}-]": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_get_default_call_flag": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_help_shows_raw_template": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_interpolated_value_is_type_converted": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_multiple_option_tuple_default": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_multiple_references_in_one_string": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_non_string_default_untouched": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_option_default_braced_variable": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_prompt_default_is_interpolated": "failed",
+      "tests/test_feature_env_default_interpolation.py::test_unset_variable_expands_to_empty_string": "failed"
+    }
+  },
+  "pass_to_pass": {
+    "total": 2435,
+    "passed": 2435,
+    "not_passed": {}
+  },
+  "resolved": false
+}

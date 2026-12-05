@@ -1,0 +1,36 @@
+{
+  "fail_to_pass": {
+    "total": 22,
+    "passed": 0,
+    "not_passed": {
+      "tests/test_feature_echo_aware_spinner.py::test_background_animation_thread": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_bad_interval_rejected[-1]": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_bad_interval_rejected[0]": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_echo_after_exit_is_plain": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_echo_to_other_stream_is_not_affected": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_empty_frames_rejected[]": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_empty_frames_rejected[frames1]": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_fail_message_on_exception_and_exception_propagates": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_inside_command_with_cli_runner_defaults_to_stdout": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_nested_spinners_rejected": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_no_fail_message_on_exception_by_default": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_non_tty_done_message_and_echo_passthrough": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_non_tty_without_label_writes_nothing": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_non_tty_writes_label_once": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_public_api_exported": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_spinner_object_is_single_use": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_tty_done_message": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_tty_echo_clears_and_redraws": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_tty_frames_wrap_around_and_custom_frames": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_tty_initial_frame_and_steps": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_tty_spinner_echo_method": "failed",
+      "tests/test_feature_echo_aware_spinner.py::test_update_label": "failed"
+    }
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "passed": 2434,
+    "not_passed": {}
+  },
+  "resolved": false
+}

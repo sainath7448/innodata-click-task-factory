@@ -1,0 +1,152 @@
+{
+  "task_1_env_default_interpolation": {
+    "fail_to_pass": 27,
+    "pass_to_pass": 2435,
+    "local": {
+      "nop": {
+        "reward": 0.0,
+        "summary": "FAIL_TO_PASS 0/27 passed; PASS_TO_PASS 2435/2435 passed; resolved=False"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "summary": "FAIL_TO_PASS 27/27 passed; PASS_TO_PASS 2435/2435 passed; resolved=True"
+      },
+      "ok": true
+    },
+    "harbor": {
+      "nop": {
+        "mean_reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "oracle": {
+        "mean_reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "ok": true
+    }
+  },
+  "task_2_mutually_exclusive_options": {
+    "fail_to_pass": 19,
+    "pass_to_pass": 2434,
+    "local": {
+      "nop": {
+        "reward": 0.0,
+        "summary": "FAIL_TO_PASS 0/19 passed; PASS_TO_PASS 2434/2434 passed; resolved=False"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "summary": "FAIL_TO_PASS 19/19 passed; PASS_TO_PASS 2434/2434 passed; resolved=True"
+      },
+      "ok": true
+    },
+    "harbor": {
+      "nop": {
+        "mean_reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "oracle": {
+        "mean_reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "ok": true
+    }
+  },
+  "task_3_entry_point_commands": {
+    "fail_to_pass": 17,
+    "pass_to_pass": 2434,
+    "local": {
+      "nop": {
+        "reward": 0.0,
+        "summary": "FAIL_TO_PASS 0/17 passed; PASS_TO_PASS 2434/2434 passed; resolved=False"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "summary": "FAIL_TO_PASS 17/17 passed; PASS_TO_PASS 2434/2434 passed; resolved=True"
+      },
+      "ok": true
+    },
+    "harbor": {
+      "nop": {
+        "mean_reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "oracle": {
+        "mean_reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "ok": true
+    }
+  },
+  "task_4_echo_aware_spinner": {
+    "fail_to_pass": 22,
+    "pass_to_pass": 2434,
+    "local": {
+      "nop": {
+        "reward": 0.0,
+        "summary": "FAIL_TO_PASS 0/22 passed; PASS_TO_PASS 2434/2434 passed; resolved=False"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "summary": "FAIL_TO_PASS 22/22 passed; PASS_TO_PASS 2434/2434 passed; resolved=True"
+      },
+      "ok": true
+    },
+    "harbor": {
+      "nop": {
+        "mean_reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "oracle": {
+        "mean_reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "ok": true
+    }
+  },
+  "task_5_config_file_defaults": {
+    "fail_to_pass": 26,
+    "pass_to_pass": 2434,
+    "local": {
+      "nop": {
+        "reward": 0.0,
+        "summary": "FAIL_TO_PASS 0/26 passed; PASS_TO_PASS 2434/2434 passed; resolved=False"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "summary": "FAIL_TO_PASS 26/26 passed; PASS_TO_PASS 2434/2434 passed; resolved=True"
+      },
+      "ok": true
+    },
+    "harbor": {
+      "nop": {
+        "mean_reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "oracle": {
+        "mean_reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0
+      },
+      "ok": true
+    }
+  }
+}

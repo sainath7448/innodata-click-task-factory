@@ -1,0 +1,31 @@
+{
+  "fail_to_pass": {
+    "total": 17,
+    "passed": 0,
+    "not_passed": {
+      "tests/test_feature_entry_point_commands.py::test_entry_point_name_is_command_name": "failed",
+      "tests/test_feature_entry_point_commands.py::test_group_class_constructor_accepts_parameter": "failed",
+      "tests/test_feature_entry_point_commands.py::test_help_lists_plugins_with_short_help": "failed",
+      "tests/test_feature_entry_point_commands.py::test_import_error_gives_placeholder": "failed",
+      "tests/test_feature_entry_point_commands.py::test_list_commands_merges_and_sorts": "failed",
+      "tests/test_feature_entry_point_commands.py::test_listing_does_not_import_plugin": "failed",
+      "tests/test_feature_entry_point_commands.py::test_loaded_command_is_cached": "failed",
+      "tests/test_feature_entry_point_commands.py::test_missing_attribute_gives_placeholder": "failed",
+      "tests/test_feature_entry_point_commands.py::test_no_entry_point_group_means_no_discovery": "failed",
+      "tests/test_feature_entry_point_commands.py::test_non_command_object_gives_placeholder": "failed",
+      "tests/test_feature_entry_point_commands.py::test_other_groups_are_ignored": "failed",
+      "tests/test_feature_entry_point_commands.py::test_plugin_command_is_invocable": "failed",
+      "tests/test_feature_entry_point_commands.py::test_plugin_group_with_subcommands": "failed",
+      "tests/test_feature_entry_point_commands.py::test_plugins_installed_later_are_discovered": "failed",
+      "tests/test_feature_entry_point_commands.py::test_registered_command_takes_precedence": "failed",
+      "tests/test_feature_entry_point_commands.py::test_unknown_command_still_errors": "failed",
+      "tests/test_feature_entry_point_commands.py::test_works_with_chain_mode": "failed"
+    }
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "passed": 2434,
+    "not_passed": {}
+  },
+  "resolved": false
+}

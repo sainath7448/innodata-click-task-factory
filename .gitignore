@@ -1,0 +1,6 @@
+.venv/
+.venv-harbor/
+click_repo/
+work/
+__pycache__/
+*.pyc

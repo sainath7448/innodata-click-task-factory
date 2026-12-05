@@ -1,0 +1,12 @@
+id = "config_file_defaults"
+order = 5
+title = "Configuration-file defaults (TOML/YAML/JSON) merged below CLI and env"
+category = "configuration-io"
+difficulty = "medium"
+summary = "click.load_config_file + click.config_file_option: eager option that deep-merges a TOML/YAML/JSON file (optional dotted section) into ctx.default_map, giving CLI > env > file > default."
+touched_modules = ["click/utils.py", "click/decorators.py", "click/__init__.py"]
+primary_symbol = "Context.default_map"
+anchors = ["help_option", "version_option", "Context.lookup_default"]
+novelty_probes = ["config_file_option", "load_config_file"]
+tags = ["click", "config", "toml", "yaml", "default_map"]
+user_brief = "Add a configuration-file loading helper that merges TOML/YAML defaults with CLI options (priority: CLI > env > file > default)."

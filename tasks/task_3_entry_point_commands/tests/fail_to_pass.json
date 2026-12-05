@@ -1,0 +1,19 @@
+[
+  "tests/test_feature_entry_point_commands.py::test_entry_point_name_is_command_name",
+  "tests/test_feature_entry_point_commands.py::test_group_class_constructor_accepts_parameter",
+  "tests/test_feature_entry_point_commands.py::test_help_lists_plugins_with_short_help",
+  "tests/test_feature_entry_point_commands.py::test_import_error_gives_placeholder",
+  "tests/test_feature_entry_point_commands.py::test_list_commands_merges_and_sorts",
+  "tests/test_feature_entry_point_commands.py::test_listing_does_not_import_plugin",
+  "tests/test_feature_entry_point_commands.py::test_loaded_command_is_cached",
+  "tests/test_feature_entry_point_commands.py::test_missing_attribute_gives_placeholder",
+  "tests/test_feature_entry_point_commands.py::test_no_entry_point_group_means_no_discovery",
+  "tests/test_feature_entry_point_commands.py::test_non_command_object_gives_placeholder",
+  "tests/test_feature_entry_point_commands.py::test_other_groups_are_ignored",
+  "tests/test_feature_entry_point_commands.py::test_plugin_command_is_invocable",
+  "tests/test_feature_entry_point_commands.py::test_plugin_group_with_subcommands",
+  "tests/test_feature_entry_point_commands.py::test_plugins_installed_later_are_discovered",
+  "tests/test_feature_entry_point_commands.py::test_registered_command_takes_precedence",
+  "tests/test_feature_entry_point_commands.py::test_unknown_command_still_errors",
+  "tests/test_feature_entry_point_commands.py::test_works_with_chain_mode"
+]

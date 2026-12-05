@@ -1,0 +1,7 @@
+AI assistant: Grok Bot (the team's coding assistant; helped design the specs and write the code, tests and docs; reviewed by a human). No model is called at factory run time. There is an optional LLM hook (FACTORY_LLM_CMD) that only writes idea drafts. No API keys are used or stored.
+Language/runtime: Python 3.13 (stdlib ast, tomllib, importlib.metadata, subprocess, json).
+Testing: pytest 9.2.0 with an in-process node-id recorder for F2P/P2P.
+Harness: Harbor 0.25.0 (harbor run -a nop/oracle, harbor lint), schema_version 1.4, separate verifier with /app/src artifacts.
+Containers: Docker 26 + Compose v2, python:3.13-slim-bookworm pinned by digest, pip install -e of click, flit_core 3.12.0.
+VCS: git (shallow fetch by SHA, worktrees, git apply).
+Target repo: pallets/click 8.5.1 @ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1.

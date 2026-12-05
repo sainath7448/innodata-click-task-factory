@@ -1,0 +1,155 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a1acf4a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1689,8 +1689,17 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param entry_point_group: The name of an entry point group (for
++        example ``"myapp.commands"``). Every entry point installed in that
++        group becomes a subcommand named after the entry point. Plugins are
++        discovered every time commands are listed or resolved, but each
++        plugin module is only imported when its command is resolved.
++        Commands registered directly on the group take precedence.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionadded:: 8.6
++        The ``entry_point_group`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1738,10 +1747,16 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        entry_point_group: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
++        #: The :mod:`importlib.metadata` entry point group that plugin
++        #: subcommands are discovered from, or ``None`` to disable discovery.
++        self.entry_point_group = entry_point_group
++        self._plugin_cache: dict[str, Command] = {}
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -1959,12 +1974,75 @@ class Group(Command):
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
++
++        .. versionchanged:: 8.6
++            Falls back to plugin commands from :attr:`entry_point_group`.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is not None or self.entry_point_group is None:
++            return cmd
++
++        return self._get_plugin_command(cmd_name)
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        """Returns a list of subcommand names in the order they should appear."""
+-        return sorted(self.commands)
++        """Returns a list of subcommand names in the order they should appear.
++
++        .. versionchanged:: 8.6
++            Includes plugin commands from :attr:`entry_point_group`.
++        """
++        if self.entry_point_group is None:
++            return sorted(self.commands)
++
++        return sorted(set(self.commands) | set(self._plugin_entry_points()))
++
++    def _plugin_entry_points(self) -> dict[str, t.Any]:
++        """Map plugin command names to their entry points. The first entry
++        point wins if several distributions provide the same name.
++
++        :meta private:
++        """
++        from importlib.metadata import entry_points
++
++        assert self.entry_point_group is not None
++        found: dict[str, t.Any] = {}
++
++        for ep in entry_points(group=self.entry_point_group):
++            found.setdefault(ep.name, ep)
++
++        return found
++
++    def _get_plugin_command(self, cmd_name: str) -> Command | None:
++        """Load (once) and return the plugin command ``cmd_name``.
++
++        :meta private:
++        """
++        if cmd_name in self._plugin_cache:
++            return self._plugin_cache[cmd_name]
++
++        ep = self._plugin_entry_points().get(cmd_name)
++
++        if ep is None:
++            return None
++
++        try:
++            obj = ep.load()
++        except Exception as e:
++            cmd: Command = _BrokenPluginCommand(
++                cmd_name, f"{type(e).__name__}: {e}"
++            )
++        else:
++            if isinstance(obj, Command):
++                cmd = obj
++            else:
++                cmd = _BrokenPluginCommand(
++                    cmd_name,
++                    f"entry point {ep.value!r} is not a click Command"
++                    f" (got {type(obj).__name__})",
++                )
++
++        self._plugin_cache[cmd_name] = cmd
++        return cmd
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         rv = super().collect_usage_pieces(ctx)
+@@ -2131,6 +2209,36 @@ class Group(Command):
+         return results
+ 
+ 
++class _BrokenPluginCommand(Command):
++    """Placeholder for a plugin command that could not be loaded. It shows up
++    in help output and fails with a clear message when invoked.
++
++    :meta private:
++    """
++
++    def __init__(self, name: str, reason: str) -> None:
++        super().__init__(
++            name,
++            short_help=_("Plugin failed to load."),
++            help=_("The plugin command {name!r} could not be loaded.").format(
++                name=name
++            ),
++            add_help_option=False,
++            context_settings={
++                "ignore_unknown_options": True,
++                "allow_extra_args": True,
++            },
++        )
++        self.reason = reason
++
++    def invoke(self, ctx: Context) -> t.NoReturn:
++        raise ClickException(
++            _("Plugin command {name!r} could not be loaded: {reason}").format(
++                name=self.name, reason=self.reason
++            )
++        )
++
++
+ class _MultiCommand(Group, metaclass=_FakeSubclassCheck):
+     """
+     .. deprecated:: 8.2

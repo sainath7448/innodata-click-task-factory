@@ -1,0 +1,121 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..eecc381 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            self._check_exclusive_options(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1400,61 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_exclusive_options(self, ctx: Context) -> None:
++        """Fail if two options that are declared mutually exclusive (with
++        :attr:`Option.exclusive_with`) were both provided.
++
++        :meta private:
++        """
++        options = [p for p in self.get_params(ctx) if isinstance(p, Option)]
++        by_name = {p.name: p for p in options if p.name is not None}
++        conflicts: dict[str, list[str]] = {}
++
++        for opt in options:
++            for other in opt.exclusive_with:
++                if other not in by_name:
++                    raise ValueError(
++                        f"Option {opt.name!r} is declared mutually exclusive with"
++                        f" {other!r}, but command {self.name!r} has no option"
++                        f" named {other!r}."
++                    )
++
++                assert opt.name is not None
++                conflicts.setdefault(opt.name, [])
++                conflicts.setdefault(other, [])
++
++                if other not in conflicts[opt.name]:
++                    conflicts[opt.name].append(other)
++
++                if opt.name not in conflicts[other]:
++                    conflicts[other].append(opt.name)
++
++        if not conflicts:
++            return
++
++        def provided(name: str) -> bool:
++            return ctx.get_parameter_source(name) in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++            )
++
++        order = list(by_name)
++
++        for name in order:
++            if name not in conflicts or not provided(name):
++                continue
++
++            for other in sorted(conflicts[name], key=order.index):
++                if provided(other):
++                    ctx.fail(
++                        _(
++                            "Option {first} cannot be used together with {second}."
++                        ).format(
++                            first=by_name[name].get_error_hint(ctx),
++                            second=by_name[other].get_error_hint(ctx),
++                        )
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,8 +2990,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param exclusive_with: The name, or a sequence of names, of other options
++        on the same command that cannot be used together with this option.
++        The relation is symmetric. Only values given on the command line or
++        through an environment variable count as "used".
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionadded:: 8.6
++        The ``exclusive_with`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2999,6 +3064,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3076,20 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if exclusive_with is None:
++            exclusive_with = ()
++        elif isinstance(exclusive_with, str):
++            exclusive_with = (exclusive_with,)
++
++        #: Names of other options of the same command that may not be given
++        #: together with this one.
++        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with)
++
++        if __debug__ and self.name is not None and self.name in self.exclusive_with:
++            raise ValueError(
++                f"Option {self.name!r} cannot be mutually exclusive with itself."
++            )
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

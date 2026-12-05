@@ -1,0 +1,12 @@
+id = "mutually_exclusive_options"
+order = 2
+title = "Mutually exclusive options with clear usage errors"
+category = "cross-parameter-validation"
+difficulty = "medium"
+summary = "Option(exclusive_with=...) declares symmetric conflicts; only COMMANDLINE/ENVIRONMENT sources count; deterministic UsageError message in declaration order."
+touched_modules = ["click/core.py"]
+primary_symbol = "Command.parse_args"
+anchors = ["Command.parse_args", "Option.__init__", "Parameter.get_error_hint", "Context.get_parameter_source"]
+novelty_probes = ["exclusive_with"]
+tags = ["click", "validation", "options", "usage-error"]
+user_brief = "Add a new option type or validator that enforces mutual exclusion between two options with clear error messages."

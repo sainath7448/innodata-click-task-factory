@@ -1,0 +1,130 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d277c71 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -5,6 +5,7 @@ import enum
+ import errno
+ import inspect
+ import os
++import re
+ import sys
+ import typing as t
+ from abc import ABC
+@@ -2206,6 +2207,51 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     return iter(value)
+ 
+ 
++_ENV_TEMPLATE_RE = re.compile(
++    r"\$\$|\$\{(?P<name>[A-Za-z_][A-Za-z0-9_]*)(?::-(?P<fallback>[^}]*))?\}"
++)
++
++
++def _interpolate_env_str(text: str) -> str:
++    """Expand ``${NAME}``, ``${NAME:-fallback}`` and ``$$`` in ``text``.
++
++    Unset variables without a fallback expand to the empty string. The
++    fallback is used when the variable is unset *or* empty. Any other ``$``
++    is left untouched.
++    """
++
++    def _sub(match: re.Match[str]) -> str:
++        name = match.group("name")
++
++        if name is None:
++            return "$"
++
++        value = os.environ.get(name)
++        fallback = match.group("fallback")
++
++        if fallback is not None and not value:
++            return fallback
++
++        return value or ""
++
++    return _ENV_TEMPLATE_RE.sub(_sub, text)
++
++
++def _interpolate_env_value(value: t.Any) -> t.Any:
++    """Apply :func:`_interpolate_env_str` to a string, or to every string
++    item of a list or tuple. Any other value is returned unchanged.
++    """
++    if isinstance(value, str):
++        return _interpolate_env_str(value)
++
++    if isinstance(value, (list, tuple)):
++        return type(value)(
++            _interpolate_env_str(v) if isinstance(v, str) else v for v in value
++        )
++
++    return value
++
++
+ class Parameter(ABC):
+     r"""A parameter to a command comes in two versions: they are either
+     :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+@@ -2256,6 +2302,15 @@ class Parameter(ABC):
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
+ 
++    :param interpolate_default: If ``True``, string defaults (including
++        strings inside a list or tuple default, and the result of a callable
++        default) have ``${NAME}`` and ``${NAME:-fallback}`` references
++        expanded from the environment when the default is used. ``$$`` is
++        a literal ``$``.
++
++    .. versionadded:: 8.6
++        The ``interpolate_default`` parameter.
++
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+         :class:`Argument`.
+@@ -2352,6 +2407,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        interpolate_default: bool = False,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2380,6 +2436,9 @@ class Parameter(ABC):
+         self.is_eager = is_eager
+         self.metavar = metavar
+         self.envvar = envvar
++        #: Expand ``${VAR}`` / ``${VAR:-fallback}`` references in string
++        #: defaults with values from :data:`os.environ`.
++        self.interpolate_default = interpolate_default
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
+ 
+@@ -2510,8 +2569,22 @@ class Parameter(ABC):
+         if call and callable(value):
+             value = value()
+ 
++        if call and self.interpolate_default and not self._default_is_mapped(ctx):
++            value = _interpolate_env_value(value)
++
+         return value
+ 
++    def _default_is_mapped(self, ctx: Context) -> bool:
++        """Whether :meth:`get_default` takes its value from ``ctx.default_map``
++        rather than from :attr:`default`.
++
++        :meta private:
++        """
++        return (
++            ctx.lookup_default(self.name, call=False) is not None
++            or ctx._default_map_has(self.name)
++        )
++
+     @abstractmethod
+     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None: ...
+ 
+@@ -3249,6 +3322,8 @@ class Option(Parameter):
+         # which must NOT be instantiated here.
+         if value is raw and call and callable(value):
+             value = value()
++        if call and self.interpolate_default and not self._default_is_mapped(ctx):
++            value = _interpolate_env_value(value)
+         return value
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:

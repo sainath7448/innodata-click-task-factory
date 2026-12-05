@@ -1,0 +1,8 @@
+# Factory + local validation (Python 3.13)
+pytest==9.2.0
+# click's own test suite reads importlib.metadata.version("click"); the validator
+# imports click from each git worktree (PYTHONPATH=<worktree>/src), but the
+# distribution metadata must exist, so install the matching release too.
+click==8.5.1
+# Harbor CLI: install into a SEPARATE venv (it depends on its own click/typer):
+#   python3.13 -m venv .venv-harbor && .venv-harbor/bin/pip install "harbor==0.25.*"

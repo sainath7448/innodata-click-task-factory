@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/workspace/innodata-click-factory/tasks/task_4_echo_aware_spinner"
+    },
+    "trial_name": "task_4_echo_aware_spinner__rwAFDCi",
+    "trials_dir": "/workspace/innodata-click-factory/harbor_jobs/task_4_echo_aware_spinner__oracle/2026-12-05__06-57-07",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6211d165-97bd-419c-9b16-56fddf0ce249"
+}

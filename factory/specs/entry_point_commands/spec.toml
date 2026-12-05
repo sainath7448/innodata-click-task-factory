@@ -1,0 +1,12 @@
+id = "entry_point_commands"
+order = 3
+title = "Plugin subcommands discovered from entry points"
+category = "command-resolution"
+difficulty = "hard"
+summary = "Group(entry_point_group=...) lazily discovers subcommands via importlib.metadata entry points, registered commands win, broken plugins become placeholder commands."
+touched_modules = ["click/core.py"]
+primary_symbol = "Group.get_command"
+anchors = ["Group.get_command", "Group.list_commands", "Group.__init__", "Group.format_commands"]
+novelty_probes = ["entry_point_group"]
+tags = ["click", "plugins", "entry-points", "lazy-loading"]
+user_brief = "Extend Group/command to support dynamic command discovery from entry points or plugins at runtime."

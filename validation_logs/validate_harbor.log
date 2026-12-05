@@ -1,0 +1,6 @@
+task_1_env_default_interpolation: harbor nop=0.0 oracle=1.0 ok=True
+task_2_mutually_exclusive_options: harbor nop=0.0 oracle=1.0 ok=True
+task_3_entry_point_commands: harbor nop=0.0 oracle=1.0 ok=True
+task_4_echo_aware_spinner: harbor nop=0.0 oracle=1.0 ok=True
+task_5_config_file_defaults: harbor nop=0.0 oracle=1.0 ok=True
+ALL OK

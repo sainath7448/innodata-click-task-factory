@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/workspace/innodata-click-factory/tasks/task_2_mutually_exclusive_options"
+    },
+    "trial_name": "task_2_mutually_exclusive_option__AU2Hipt",
+    "trials_dir": "/workspace/innodata-click-factory/harbor_jobs/task_2_mutually_exclusive_options__nop/2026-12-05__06-54-11",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4450bd95-1e43-404f-b092-08d7d4bc2eae"
+}

@@ -1,0 +1,13 @@
+{
+  "fail_to_pass": {
+    "total": 22,
+    "passed": 22,
+    "not_passed": {}
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "passed": 2434,
+    "not_passed": {}
+  },
+  "resolved": true
+}

@@ -1,0 +1,254 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c2b9c89 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -17,6 +17,7 @@ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+ from .decorators import argument as argument
+ from .decorators import command as command
++from .decorators import config_file_option as config_file_option
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+@@ -70,6 +71,7 @@ from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
++from .utils import load_config_file as load_config_file
+ from .utils import open_file as open_file
+ 
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..5647ed1 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import inspect
++import os
+ import typing as t
+ from functools import update_wrapper
+ from gettext import gettext as _
+@@ -623,3 +624,78 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def config_file_option(
++    *param_decls: str,
++    section: str | None = None,
++    format: str | None = None,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Add an option that loads parameter defaults from a TOML, YAML or JSON
++    configuration file (see :func:`click.load_config_file`).
++
++    The file's values are merged into :attr:`Context.default_map`, so the
++    precedence is: command line, then environment variable, then config
++    file, then the parameter's ``default``. Nested tables provide defaults for
++    subcommands of the same name.
++
++    The option is eager, so the file is loaded before other parameters are
++    processed. If the path comes from the option's ``default`` and the file
++    does not exist, it is silently skipped. A path given on the command line
++    or through an environment variable must exist.
++
++    :param param_decls: One or more option names. Defaults to ``"--config"``.
++    :param section: Dotted table path to read, such as ``"tool.myapp"``.
++    :param format: Force ``"toml"``, ``"yaml"`` or ``"json"`` instead of
++        detecting it from the file extension.
++    :param kwargs: Extra arguments are passed to :func:`option`.
++
++    .. versionadded:: 8.6
++    """
++    from .core import ParameterSource
++    from .exceptions import BadParameter
++    from .types import Path
++    from .utils import _merge_default_maps
++    from .utils import load_config_file
++
++    def callback(ctx: Context, param: Parameter, value: t.Any) -> t.Any:
++        if value is None or ctx.resilient_parsing:
++            return value
++
++        source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]
++        path = os.fspath(value)
++
++        if not os.path.exists(path):
++            if source in (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP):
++                return value
++
++            raise BadParameter(
++                _("Config file {path!r} does not exist.").format(path=path),
++                ctx=ctx,
++                param=param,
++            )
++
++        try:
++            data = load_config_file(path, format=format, section=section)
++        except (OSError, ValueError) as e:
++            raise BadParameter(
++                _("Could not load config file {path!r}: {error}").format(
++                    path=path, error=e
++                ),
++                ctx=ctx,
++                param=param,
++            ) from e
++
++        ctx.default_map = _merge_default_maps(ctx.default_map or {}, data)
++        return value
++
++    if not param_decls:
++        param_decls = ("--config",)
++
++    kwargs.setdefault("type", Path(dir_okay=False))
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("help", _("Read option defaults from a configuration file."))
++    kwargs["callback"] = callback
++    return option(*param_decls, **kwargs)
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..80be409 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -674,3 +674,138 @@ def __getattr__(name: str) -> object:
+         return globals()[f"_{name}"]
+ 
+     raise AttributeError(name)
++
++
++_CONFIG_FORMATS = {
++    ".toml": "toml",
++    ".yaml": "yaml",
++    ".yml": "yaml",
++    ".json": "json",
++}
++
++
++def _normalize_config_keys(data: cabc.Mapping[str, t.Any]) -> dict[str, t.Any]:
++    """Turn ``log-level`` style keys into ``log_level`` parameter names. Keys
++    holding a table are subcommand names and are kept unchanged.
++    """
++    out: dict[str, t.Any] = {}
++
++    for key, value in data.items():
++        if isinstance(value, cabc.Mapping):
++            out[str(key)] = _normalize_config_keys(value)
++        else:
++            out[str(key).replace("-", "_")] = value
++
++    return out
++
++
++def load_config_file(
++    path: str | os.PathLike[str],
++    format: str | None = None,
++    section: str | None = None,
++) -> dict[str, t.Any]:
++    """Load a TOML, YAML or JSON configuration file into a dictionary that
++    can be used as :attr:`Context.default_map`.
++
++    :param path: The file to read.
++    :param format: ``"toml"``, ``"yaml"`` or ``"json"``. Detected from the
++        file extension (``.toml``, ``.yaml``, ``.yml``, ``.json``) if not
++        given.
++    :param section: A dotted path of tables to descend into, such as
++        ``"tool.myapp"``. A missing section gives an empty dictionary.
++    :raises OSError: If the file can't be read.
++    :raises ValueError: If the format is unsupported or unavailable, the
++        file can't be parsed, or the data (or section) is not a table.
++
++    Leaf keys have ``-`` replaced with ``_`` so they match parameter names.
++    Nested tables are kept as nested dictionaries, which Click uses as the
++    defaults of the subcommand with that name.
++
++    .. versionadded:: 8.6
++    """
++    path = os.fspath(path)
++
++    if format is None:
++        format = _CONFIG_FORMATS.get(os.path.splitext(path)[1].lower())
++
++        if format is None:
++            raise ValueError(
++                _("Unsupported config file format for {path!r}.").format(path=path)
++            )
++
++    format = format.lower()
++
++    if format == "toml":
++        if sys.version_info >= (3, 11):
++            import tomllib
++        else:  # pragma: no cover
++            try:
++                import tomli as tomllib
++            except ImportError:
++                raise ValueError(
++                    _("TOML config files require Python 3.11+ or 'tomli'.")
++                ) from None
++
++        with open(path, "rb") as f:
++            try:
++                data = tomllib.load(f)
++            except tomllib.TOMLDecodeError as e:
++                raise ValueError(str(e)) from e
++    elif format == "yaml":
++        try:
++            import yaml  # type: ignore[import-untyped]
++        except ImportError:
++            raise ValueError(
++                _("YAML config files require the 'PyYAML' package.")
++            ) from None
++
++        with open(path, encoding="utf-8") as f:
++            try:
++                data = yaml.safe_load(f)
++            except Exception as e:
++                raise ValueError(str(e)) from e
++
++        if data is None:
++            data = {}
++    elif format == "json":
++        import json
++
++        with open(path, encoding="utf-8") as f:
++            try:
++                data = json.load(f)
++            except json.JSONDecodeError as e:
++                raise ValueError(str(e)) from e
++    else:
++        raise ValueError(
++            _("Unsupported config file format {format!r}.").format(format=format)
++        )
++
++    if not isinstance(data, cabc.Mapping):
++        raise ValueError(_("The top level of a config file must be a table."))
++
++    if section:
++        for part in section.split("."):
++            data = data.get(part, {})
++
++            if not isinstance(data, cabc.Mapping):
++                raise ValueError(
++                    _("Config section {section!r} is not a table.").format(
++                        section=section
++                    )
++                )
++
++    return _normalize_config_keys(data)
++
++
++def _merge_default_maps(
++    base: cabc.Mapping[str, t.Any], new: cabc.Mapping[str, t.Any]
++) -> dict[str, t.Any]:
++    out = dict(base)
++
++    for key, value in new.items():
++        if isinstance(value, cabc.Mapping) and isinstance(out.get(key), cabc.Mapping):
++            out[key] = _merge_default_maps(out[key], value)
++        else:
++            out[key] = value
++
++    return out

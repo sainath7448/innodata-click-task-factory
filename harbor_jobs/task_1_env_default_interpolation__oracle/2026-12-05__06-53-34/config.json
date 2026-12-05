@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/workspace/innodata-click-factory/tasks/task_1_env_default_interpolation"
+        }
+    ]
+}

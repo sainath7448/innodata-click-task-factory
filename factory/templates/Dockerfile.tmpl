@@ -1,0 +1,29 @@
+# Task environment for "{title}".
+# Builds {package} at the pinned base commit {base_commit} (tag {tag}).
+FROM {base_image}
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# git: used by the oracle (git apply) and by the verifier (restoring tests).
+# less: needed by the existing echo_via_pager tests.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git less ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Shallow-fetch exactly the base commit so no later upstream history is visible.
+RUN git init -q /app \
+    && git -C /app remote add origin {repo_url} \
+    && git -C /app fetch -q --depth 1 origin {base_commit} \
+    && git -C /app checkout -q --detach FETCH_HEAD \
+    && test "$(git -C /app rev-parse HEAD)" = "{base_commit}" \
+    && git -C /app config user.email "factory@dinotitans.invalid" \
+    && git -C /app config user.name "Task Factory"
+
+RUN pip install "flit_core=={flit_version}" "pytest=={pytest_version}" \
+    && pip install --no-build-isolation -e /app \
+    && python -c "import click, sys; assert click.__file__.startswith('/app/src/'), click.__file__"

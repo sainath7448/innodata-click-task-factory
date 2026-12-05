@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-05T06:59:49+00:00",
+  "repo": "https://github.com/pallets/click.git",
+  "tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "commit_check": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "tag": "8.5.1",
+    "tag_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "describe": "8.5.1",
+    "matches": true,
+    "subject": "Release version 8.5.1",
+    "commit_date": "2026-11-05T22:25:43-08:00"
+  },
+  "tasks": [
+    {
+      "dir": "task_1_env_default_interpolation",
+      "id": "env_default_interpolation",
+      "title": "Environment-variable interpolation in parameter defaults",
+      "category": "parameter-value-resolution",
+      "difficulty": "medium",
+      "touched_modules": [
+        "click/core.py"
+      ],
+      "fail_to_pass": 27,
+      "pass_to_pass": 2435,
+      "outcomes_before": {
+        "passed": 2435,
+        "xfailed": 1,
+        "failed": 27,
+        "skipped": 24
+      },
+      "outcomes_after": {
+        "passed": 2462,
+        "xfailed": 1,
+        "skipped": 24
+      }
+    },
+    {
+      "dir": "task_2_mutually_exclusive_options",
+      "id": "mutually_exclusive_options",
+      "title": "Mutually exclusive options with clear usage errors",
+      "category": "cross-parameter-validation",
+      "difficulty": "medium",
+      "touched_modules": [
+        "click/core.py"
+      ],
+      "fail_to_pass": 19,
+      "pass_to_pass": 2434,
+      "outcomes_before": {
+        "passed": 2434,
+        "xfailed": 1,
+        "failed": 19,
+        "skipped": 24
+      },
+      "outcomes_after": {
+        "passed": 2453,
+        "xfailed": 1,
+        "skipped": 24
+      }
+    },
+    {
+      "dir": "task_3_entry_point_commands",
+      "id": "entry_point_commands",
+      "title": "Plugin subcommands discovered from entry points",
+      "category": "command-resolution",
+      "difficulty": "hard",
+      "touched_modules": [
+        "click/core.py"
+      ],
+      "fail_to_pass": 17,
+      "pass_to_pass": 2434,
+      "outcomes_before": {
+        "passed": 2434,
+        "xfailed": 1,
+        "failed": 17,
+        "skipped": 24
+      },
+      "outcomes_after": {
+        "passed": 2451,
+        "xfailed": 1,
+        "skipped": 24
+      }
+    },
+    {
+      "dir": "task_4_echo_aware_spinner",
+      "id": "echo_aware_spinner",
+      "title": "click.spinner that cooperates with click.echo",
+      "category": "terminal-ui-output",
+      "difficulty": "hard",
+      "touched_modules": [
+        "click/termui.py",
+        "click/utils.py",
+        "click/__init__.py"
+      ],
+      "fail_to_pass": 22,
+      "pass_to_pass": 2434,
+      "outcomes_before": {
+        "passed": 2434,
+        "xfailed": 1,
+        "failed": 22,
+        "skipped": 24
+      },
+      "outcomes_after": {
+        "passed": 2456,
+        "xfailed": 1,
+        "skipped": 24
+      }
+    },
+    {
+      "dir": "task_5_config_file_defaults",
+      "id": "config_file_defaults",
+      "title": "Configuration-file defaults (TOML/YAML/JSON) merged below CLI and env",
+      "category": "configuration-io",
+      "difficulty": "medium",
+      "touched_modules": [
+        "click/utils.py",
+        "click/decorators.py",
+        "click/__init__.py"
+      ],
+      "fail_to_pass": 26,
+      "pass_to_pass": 2434,
+      "outcomes_before": {
+        "passed": 2434,
+        "xfailed": 1,
+        "failed": 26,
+        "skipped": 24
+      },
+      "outcomes_after": {
+        "passed": 2460,
+        "xfailed": 1,
+        "skipped": 24
+      }
+    }
+  ]
+}

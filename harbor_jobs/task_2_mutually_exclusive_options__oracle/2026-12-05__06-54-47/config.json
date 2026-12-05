@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__06-54-47",
+    "jobs_dir": "/workspace/innodata-click-factory/harbor_jobs/task_2_mutually_exclusive_options__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/workspace/innodata-click-factory/tasks/task_2_mutually_exclusive_options"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/workspace/innodata-click-factory/tasks/task_1_env_default_interpolation"
+    },
+    "trial_name": "task_1_env_default_interpolation__n8m9xYr",
+    "trials_dir": "/workspace/innodata-click-factory/harbor_jobs/task_1_env_default_interpolation__oracle/2026-12-05__06-53-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3d635070-a715-4be9-be08-656232c93592"
+}

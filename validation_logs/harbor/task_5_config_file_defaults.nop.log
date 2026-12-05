@@ -1,0 +1,28 @@
+$ .venv-harbor/bin/harbor run -p /workspace/innodata-click-factory/tasks/task_5_config_file_defaults -a nop -k 1 -o /workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__nop --no-delete -y
+
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:31 0:00:00
+
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 31s
+Results written to 
+/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__nop/2
+026-12-05__06-57-41/result.json
+Inspect results by running `harbor view 
+/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__nop`
+Share results by running `harbor upload 
+/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__nop/2
+026-12-05__06-57-41`
+

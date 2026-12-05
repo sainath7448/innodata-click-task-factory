@@ -1,0 +1,737 @@
+........................................................................................................................................................................................................................................................x...............................................................................................................................................................................................................................................................................................................................................................................................................FFFFFFFFFFFFFFFFF....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................sssssssssssssssssssss..................ss..........................................................................................................................................................................................................................s...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+=================================== FAILURES ===================================
+_______________________ test_plugin_command_is_invocable _______________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4ab560>
+
+    def test_plugin_command_is_invocable(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"hello": "cf_plug_hello:hello"}, {"cf_plug_hello": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd993b60>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4aa840>, 'params': [], 'entry_point_group': 'cf.9b7bea886f434ab7a2e1fcc00f5c4972', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+____________________ test_entry_point_name_is_command_name _____________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4aae80>
+
+    def test_entry_point_name_is_command_name(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"greet": "cf_plug_greet:hello"}, {"cf_plug_greet": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd993980>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4aa700>, 'params': [], 'entry_point_group': 'cf.d3ca90a0c99d40b5891acb31399b85f9', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+_____________________ test_list_commands_merges_and_sorts ______________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4a9800>
+
+    def test_list_commands_merges_and_sorts(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(
+            group,
+            {"zeta": "cf_plug_ls:hello", "alpha": "cf_plug_ls:hello"},
+            {"cf_plug_ls": HELLO},
+        )
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd991220>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4aa7a0>, 'params': [], 'entry_point_group': 'cf.f6cc5cbbefe349909fcff2998022ddee', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+_____________________ test_listing_does_not_import_plugin ______________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4aa8e0>
+
+    def test_listing_does_not_import_plugin(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"lazy": "cf_plug_lazy:hello"}, {"cf_plug_lazy": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd9908c0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4aa520>, 'params': [], 'entry_point_group': 'cf.9bd3ba2465ae42abb3bfac8618248e97', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+___________________ test_help_lists_plugins_with_short_help ____________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4a8b80>
+
+    def test_help_lists_plugins_with_short_help(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"hello": "cf_plug_help:hello"}, {"cf_plug_help": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd992e40>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4a8220>, 'params': [], 'entry_point_group': 'cf.ec77c5b912ef48fdb043b0a103d46038', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+___________________ test_registered_command_takes_precedence ___________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4aa840>
+
+    def test_registered_command_takes_precedence(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"builtin": "cf_plug_prec:hello"}, {"cf_plug_prec": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd991130>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4a9580>, 'params': [], 'entry_point_group': 'cf.c77ad6cb2c9f45ac9259a4d9bef5ef29', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+________________________ test_loaded_command_is_cached _________________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4abec0>
+
+    def test_loaded_command_is_cached(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"hello": "cf_plug_cache:hello"}, {"cf_plug_cache": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd993980>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57c0e0>, 'params': [], 'entry_point_group': 'cf.780244443da2468986229f881dab05e9', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+_________________ test_plugins_installed_later_are_discovered __________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57c2c0>
+
+    def test_plugins_installed_later_are_discovered(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd993b60>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57c720>, 'params': [], 'entry_point_group': 'cf.546224b8a247459ca838a928883ac80f', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+______________________ test_unknown_command_still_errors _______________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd4abce0>
+
+    def test_unknown_command_still_errors(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"hello": "cf_plug_unk:hello"}, {"cf_plug_unk": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd990410>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd4abba0>, 'params': [], 'entry_point_group': 'cf.1c1a25fec6304813b1d1113556ffeeff', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+________________________ test_other_groups_are_ignored _________________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57c4a0>
+
+    def test_other_groups_are_ignored(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(f"{group}.other", {"hello": "cf_plug_other:hello"},
+                {"cf_plug_other": HELLO})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd991040>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57c220>, 'params': [], 'entry_point_group': 'cf.da2ee82b4a7345af8eba4de66e8f58ca', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+_________________ test_no_entry_point_group_means_no_discovery _________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57cb80>
+
+    def test_no_entry_point_group_means_no_discovery(plugins):
+        cli = _group()
+>       assert cli.entry_point_group is None
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'entry_point_group'
+
+tests/test_feature_entry_point_commands.py:175: AttributeError
+_____________________ test_import_error_gives_placeholder ______________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57cfe0>
+
+    def test_import_error_gives_placeholder(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(
+            group,
+            {"broken": "cf_plug_broken:cmd"},
+            {"cf_plug_broken": "raise RuntimeError('boom')\n"},
+        )
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd992e40>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57d260>, 'params': [], 'entry_point_group': 'cf.58c78b5ffa1547d69c563271395b125a', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+___________________ test_missing_attribute_gives_placeholder ___________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57d580>
+
+    def test_missing_attribute_gives_placeholder(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"ghost": "cf_plug_ghost:nothing"}, {"cf_plug_ghost": "x = 1\n"})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0c38b4e60>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57c7c0>, 'params': [], 'entry_point_group': 'cf.20355c6d7d1f4031a4f141dcefa4df36', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+__________________ test_non_command_object_gives_placeholder ___________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57d620>
+
+    def test_non_command_object_gives_placeholder(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(
+            group,
+            {"notcmd": "cf_plug_notcmd:func"},
+            {"cf_plug_notcmd": "def func():\n    pass\n"},
+        )
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd9932f0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57cea0>, 'params': [], 'entry_point_group': 'cf.f52f1ff09c3849fb9397066e16bb7f1f', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+______________________ test_plugin_group_with_subcommands ______________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57cae0>
+
+    def test_plugin_group_with_subcommands(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        source = """
+        import click
+    
+        @click.group()
+        def db():
+            "Database tools."
+    
+        @db.command()
+        def migrate():
+            click.echo("migrated")
+        """
+        plugins(group, {"db": "cf_plug_db:db"}, {"cf_plug_db": source})
+>       cli = _group(entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd991e50>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57d940>, 'params': [], 'entry_point_group': 'cf.aa22811a868e45b39db8a65b590670f6', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+__________________________ test_works_with_chain_mode __________________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57da80>
+
+    def test_works_with_chain_mode(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"hello": "cf_plug_chain:hello"}, {"cf_plug_chain": HELLO})
+>       cli = _group(entry_point_group=group, chain=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_entry_point_commands.py:57: in _group
+    @click.group(**kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd993980>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = True
+result_callback = None
+kwargs = {'callback': <function _group.<locals>.cli at 0x7ff0bd57cb80>, 'params': [], 'entry_point_group': 'cf.3fec84d96b60411ca3c4bb5a51e4a346', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+________________ test_group_class_constructor_accepts_parameter ________________
+
+plugins = <function plugins.<locals>.install at 0x7ff0bd57df80>
+
+    def test_group_class_constructor_accepts_parameter(plugins):
+        group = f"cf.{uuid.uuid4().hex}"
+        plugins(group, {"hello": "cf_plug_ctor:hello"}, {"cf_plug_ctor": HELLO})
+>       cli = click.Group("cli", entry_point_group=group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_entry_point_commands.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ff0bd990140>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'entry_point_group': 'cf.3331a4789c7f44d1ad0f510135bcb405'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'entry_point_group'
+
+src/click/core.py:1743: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_entry_point_commands.py::test_plugin_command_is_invocable
+FAILED tests/test_feature_entry_point_commands.py::test_entry_point_name_is_command_name
+FAILED tests/test_feature_entry_point_commands.py::test_list_commands_merges_and_sorts
+FAILED tests/test_feature_entry_point_commands.py::test_listing_does_not_import_plugin
+FAILED tests/test_feature_entry_point_commands.py::test_help_lists_plugins_with_short_help
+FAILED tests/test_feature_entry_point_commands.py::test_registered_command_takes_precedence
+FAILED tests/test_feature_entry_point_commands.py::test_loaded_command_is_cached
+FAILED tests/test_feature_entry_point_commands.py::test_plugins_installed_later_are_discovered
+FAILED tests/test_feature_entry_point_commands.py::test_unknown_command_still_errors
+FAILED tests/test_feature_entry_point_commands.py::test_other_groups_are_ignored
+FAILED tests/test_feature_entry_point_commands.py::test_no_entry_point_group_means_no_discovery
+FAILED tests/test_feature_entry_point_commands.py::test_import_error_gives_placeholder
+FAILED tests/test_feature_entry_point_commands.py::test_missing_attribute_gives_placeholder
+FAILED tests/test_feature_entry_point_commands.py::test_non_command_object_gives_placeholder
+FAILED tests/test_feature_entry_point_commands.py::test_plugin_group_with_subcommands
+FAILED tests/test_feature_entry_point_commands.py::test_works_with_chain_mode
+FAILED tests/test_feature_entry_point_commands.py::test_group_class_constructor_accepts_parameter
+17 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.82s
+FAIL_TO_PASS 0/17 passed; PASS_TO_PASS 2434/2434 passed; resolved=False

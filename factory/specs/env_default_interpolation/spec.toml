@@ -1,0 +1,12 @@
+id = "env_default_interpolation"
+order = 1
+title = "Environment-variable interpolation in parameter defaults"
+category = "parameter-value-resolution"
+difficulty = "medium"
+summary = "Opt-in ${VAR} / ${VAR:-fallback} / $$ expansion of Parameter defaults (Option and Argument), raw template in help, not applied to CLI/env/default_map values."
+touched_modules = ["click/core.py"]
+primary_symbol = "Parameter.get_default"
+anchors = ["Parameter.get_default", "Option.get_default", "Parameter.consume_value"]
+novelty_probes = ["interpolate_default"]
+tags = ["click", "defaults", "environment", "templating"]
+user_brief = "Add support for environment-variable interpolation in option/argument defaults (e.g. default=\"${HOME}/config\")."

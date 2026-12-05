@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/workspace/innodata-click-factory/harbor_jobs/task_3_entry_point_commands__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/workspace/innodata-click-factory/tasks/task_3_entry_point_commands"
+        }
+    ]
+}

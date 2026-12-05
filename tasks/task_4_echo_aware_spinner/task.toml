@@ -1,0 +1,40 @@
+schema_version = "1.4"
+
+# The agent edits /app/src. Only that tree is collected and re-materialized in a
+# fresh copy of the environment for the separate verifier, so changes outside
+# src/ (tests, pyproject, site-packages) cannot influence grading.
+artifacts = [{ source = "/app/src", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "dinotitans/click-echo-aware-spinner"
+description = "click.spinner that cooperates with click.echo"
+authors = [{ name = "DinoTitans (lead: Indresh)" }]
+keywords = ["click", "termui", "spinner", "echo", "threading"]
+
+[metadata]
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+repo = "https://github.com/pallets/click.git"
+upstream_tag = "8.5.1"
+task_id = "echo_aware_spinner"
+category = "terminal-ui-output"
+difficulty = "hard"
+task_type = "new-feature"
+language = "python"
+touched_modules = ["click/termui.py", "click/utils.py", "click/__init__.py"]
+fail_to_pass_count = 22
+pass_to_pass_count = 2434
+test_file = "tests/test_feature_echo_aware_spinner.py"
+generator = "dinotitans-coding-task-factory 1.0.0"
+team = "DinoTitans"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,29 @@
+$ .venv-harbor/bin/harbor run -p /workspace/innodata-click-factory/tasks/task_5_config_file_defaults -a oracle -k 1 -o /workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__oracle --no-delete -y
+
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:31 0:00:00
+
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 31s
+Results written to 
+/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__oracl
+e/2026-12-05__06-58-16/result.json
+Inspect results by running `harbor view 
+/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__oracl
+e`
+Share results by running `harbor upload 
+/workspace/innodata-click-factory/harbor_jobs/task_5_config_file_defaults__oracl
+e/2026-12-05__06-58-16`
+

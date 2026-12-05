@@ -1,0 +1,33 @@
+{
+  "fail_to_pass": {
+    "total": 19,
+    "passed": 0,
+    "not_passed": {
+      "tests/test_feature_mutually_exclusive_options.py::test_attribute_normalized_to_tuple": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_callback_not_invoked_on_conflict": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_conflict_is_usage_error": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_conflict_order_on_command_line_does_not_matter": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_default_map_does_not_count_as_provided": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_defaults_do_not_count_as_provided": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_environment_variable_counts_as_provided": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_explicit_false_flag_counts_as_provided": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_multiple_names_and_groups_of_three": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_non_conflicting_usage_works[args0-json=False yaml=False verbose=False]": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_non_conflicting_usage_works[args1-json=True yaml=False verbose=False]": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_non_conflicting_usage_works[args2-json=False yaml=True verbose=True]": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_non_conflicting_usage_works[args3-json=True yaml=False verbose=True]": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_relation_is_symmetric_when_declared_on_later_option": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_self_reference_rejected": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_shell_completion_not_blocked": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_short_and_long_names_in_message": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_unknown_name_rejected_when_parsing": "failed",
+      "tests/test_feature_mutually_exclusive_options.py::test_works_on_group_options": "failed"
+    }
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "passed": 2434,
+    "not_passed": {}
+  },
+  "resolved": false
+}
